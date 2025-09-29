@@ -1,0 +1,20 @@
+[Unit]
+Description=JBNUU Schedule Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=jbnuu-bot
+WorkingDirectory=/opt/jbnuu-schedule-bot
+ExecStart=/opt/jbnuu-schedule-bot/jbnuu-schedule-bot
+Restart=always
+RestartSec=10
+Environment=TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+Environment=API_BASE_URL=https://student.jbnuu.uz/rest/v1/data/schedule-list
+Environment=API_AUTH_TOKEN=your_api_auth_token
+Environment=DATABASE_PATH=/opt/jbnuu-schedule-bot/users.db
+Environment=CHANNEL_NAME=@rttm_jbnuu
+Environment=ADMIN_ID=your_admin_id
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: jbnuu-schedule-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - API_BASE_URL=${API_BASE_URL}
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN}
+      - DATABASE_PATH=/app/users.db
+      - CHANNEL_NAME=${CHANNEL_NAME}
+      - ADMIN_ID=${ADMIN_ID}
+    volumes:
+      - ./users.db:/app/users.db
+      - .env:/app/.env
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
